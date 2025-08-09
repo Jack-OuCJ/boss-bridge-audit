@@ -14,13 +14,13 @@ header-includes:
         \includegraphics[width=0.5\textwidth]{Classic Avatar.jpg} 
     \end{figure}
     \vspace*{2cm}
-    {\Huge\bfseries PuppyRaffle Audit Report\par}
+    {\Huge\bfseries BossBridge Audit Report\par}
     \vspace{1cm}
     {\Large Version 1.0\par}
     \vspace{2cm}
     {\Large\itshape Jack\par}
     \vfill
-    {\large \today\par}
+    {\large August 01, 2025\par}
 \end{titlepage}
 
 \maketitle
@@ -56,7 +56,7 @@ Lead Auditors:
     - [\[I-1\] `token` Declared as Mutable Instead of Immutable](#i-1-token-declared-as-mutable-instead-of-immutable)
     - [\[I-2\] Violation of CEI Pattern in depositTokensToL2](#i-2-violation-of-cei-pattern-in-deposittokenstol2)
     - [\[I-3\] `DEPOSIT_LIMIT` Declared as Mutable Instead of Constant](#i-3-deposit_limit-declared-as-mutable-instead-of-constant)
-    - [\[I-4\] Unbounded Data Payload Gas Bomb Risk (Arbitrary Call Data + DoS by Gas Exhaustion)](#i-4-unbounded-data-payload-gas-bomb-risk-arbitrary-call-data--dos-by-gas-exhaustion)
+    - [\[I-4\] Unbounded Data Payload Gas Bomb Risk](#i-4-unbounded-data-payload-gas-bomb-risk)
 
 # Protocol Summary
 
@@ -462,7 +462,7 @@ constructor(uint256 depositLimit_) {
 }
 ```
 
-### [I-4] Unbounded Data Payload Gas Bomb Risk (Arbitrary Call Data + DoS by Gas Exhaustion)
+### [I-4] Unbounded Data Payload Gas Bomb Risk
 
 **Description:**  
 In `L1BossBridge::sendToL1`, the contract takes an arbitrary `message` payload, decodes it to `(target, value, data)`, and then performs  
